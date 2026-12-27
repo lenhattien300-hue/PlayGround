@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>GTA China — 街头狂飙</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07111e;font-family:Arial,"Microsoft YaHei",sans-serif;touch-action:none}canvas{display:block;width:100%;height:100%}
+#hud{position:absolute;inset:0;pointer-events:none;color:white;text-shadow:0 2px 3px #000}
+#top{display:flex;justify-content:space-between;align-items:flex-start;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left))}
+.brand{font-size:clamp(14px,2.4vw,26px);font-weight:900;letter-spacing:1px}.brand b{color:#ffcf38}.mission{margin-top:5px;font-size:12px;color:#e7edf5}.stat{text-align:right;font-weight:900}.cash{color:#70e17b;font-size:18px}.wanted{color:#ff647c;letter-spacing:4px;font-size:18px;margin-top:4px}
+#speed{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);text-align:center}.km{font-size:30px;font-weight:900}.unit{font-size:11px;color:#bde8ff}
+#controls{position:absolute;inset:0;pointer-events:none}.pad{position:absolute;bottom:max(38px,calc(env(safe-area-inset-bottom) + 28px));pointer-events:auto;display:flex;gap:10px}.left{left:max(16px,env(safe-area-inset-left))}.right{right:max(16px,env(safe-area-inset-right))}.btn{width:58px;height:58px;border:2px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(7,17,30,.55);color:white;display:grid;place-items:center;font-size:24px;font-weight:bold;backdrop-filter:blur(4px);user-select:none}.btn:active,.btn.on{background:rgba(255,197,45,.8);color:#111}.boost{border-color:#6ce7ff}
+#menu{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(10,28,49,.3),rgba(3,8,16,.9));color:white;text-align:center;transition:.25s}.panel{width:min(420px,88vw);padding:26px 20px;border:1px solid rgba(255,255,255,.18);background:rgba(7,16,28,.75);border-radius:18px;box-shadow:0 20px 60px #000}.logo{font-size:42px;font-weight:950;line-height:.9}.logo span{color:#ffd12d}.subtitle{margin:14px 0 22px;color:#9fb3c7}.start{pointer-events:auto;border:0;border-radius:8px;background:#ffc82d;color:#111;font-size:18px;font-weight:900;padding:14px 30px}.hidden{opacity:0;pointer-events:none!important}.tips{font-size:11px;color:#7890a5;margin-top:16px}
+@media(pointer:fine){.btn{width:48px;height:48px}.pad{bottom:20px}}@media(max-height:430px){#top{padding-top:8px}.brand{font-size:14px}.mission{display:none}.pad{bottom:8px}.btn{width:48px;height:48px}}
+</style></head>
+<body>
+<canvas id="c"></canvas><div id="hud"><div id="top"><div><div class="brand"><b>GTA</b> CHINA</div><div class="mission">任务：抵达霓虹港口　◆ 0/1</div></div><div class="stat"><div class="cash">¥ <span id="cash">12,580</span></div><div class="wanted" id="wanted">★ ★ ★</div></div></div><div id="speed"><div class="km"><span id="km">0</span></div><div class="unit">KM/H</div></div><div id="controls"><div class="pad left"><div class="btn" data-key="left">◀</div><div class="btn" data-key="right">▶</div></div><div class="pad right"><div class="btn boost" data-key="boost">⚡</div><div class="btn" data-key="brake">▼</div></div></div></div>
+<div id="menu"><div class="panel"><div class="logo"><span>GTA</span><br>CHINA</div><div class="subtitle">霓虹之城 · 街头狂飙</div><button class="start" id="start">开始任务</button><div class="tips">方向键 / WASD　·　空格手刹　·　触屏操作</div></div></div>
+<script src="game.js"></script>
+</body></html>
